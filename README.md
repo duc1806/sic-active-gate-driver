@@ -47,6 +47,16 @@ All blocks are in `fpga/my_PWM.vhd` and run at 100 MHz:
 
 The per-channel enable and input-delay scheme comes from my earlier version of this design; `agd_ch` changes how the inputs behave at turn-off, to stop the transistor briefly turning back on.
 
+## Hardware
+
+I designed the board in Altium Designer. It holds six isolated gate-drive channels, the power stage, and sockets for the FPGA and STM32 boards.
+
+- [Main schematic](hardware/schematic-main.png)
+- [Power stage](hardware/schematic-power-stage.png)
+- One gate-drive channel, used six times: two IL260 digital isolators, then four resistor branches, each with a pair of IXDD609 drivers:
+
+![Schematic of one gate-drive channel](hardware/schematic-gate-channel.png)
+
 ## Settings
 
 | Setting | Value |
