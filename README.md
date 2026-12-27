@@ -59,6 +59,28 @@ The per-channel enable and input-delay scheme comes from my earlier version of t
 
 The four mode switches are read only while the inverter is stopped. `0000` selects active gate driving. Any other value keeps that branch combination fixed through the edge, for comparison.
 
+## Simulation
+
+### VHDL testbench
+
+`fpga/sim/tb_inverter.vhd` checks the design automatically:
+
+- The two transistors in a phase are never on together, and dead time is at least 2 µs.
+- Every edge on all six channels follows the gate-resistance schedule.
+- The inverter does not start if the switch is already on at power-up, and stopping turns every channel off.
+
+All checks pass in ModelSim 10.1d, including a 105 ms run that reaches full modulation (about 25,000 edges, shortest dead time 2.01 µs). The testbench also caught both faults I added on purpose: a halved dead time and a wrong resistance step.
+
+Run it from `fpga/sim` with `vsim -c -do run.do`.
+
+![Simulated turn-off: 32.2 Ω for 40 ns, 101 Ω for 70 ns, then 0.97 Ω](images/turnoff-timing.svg)
+
+### LTspice
+
+`ltspice/INV3P_SiC_lab.asc` models the three-phase inverter at 100 V. It uses 300 ns dead time, not the 2 µs in the FPGA.
+
+The MOSFET model belongs to Infineon and is not included. Download the AIMZH120R040M1T model from Infineon and save it in the same folder as `Spice_Model_Infineon_AIMZHN120R040M1T_V1.0.lib`.
+
 ## Build
 
 - FPGA: Intel Cyclone IV E, EP4CE6E22C8, with a 50 MHz clock
@@ -71,3 +93,7 @@ Comments in the source code are in Vietnamese.
 ## Safety
 
 This design switches a DC bus that can injure or kill. The pin assignments and timing are for one specific board. Check them against your own hardware, and test with the DC bus disconnected first.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

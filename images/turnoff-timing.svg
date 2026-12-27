@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" font-family="Segoe UI, Arial, sans-serif" font-size="14" role="img" aria-label="Simulated FPGA outputs at turn-off: the enable code selects 32.2 ohm for 40 ns, 101 ohm for 70 ns, then 0.97 ohm. The driver input falls 30 ns after the first enable change.">
+  <rect width="800" height="300" fill="#ffffff"/>
+  <g stroke="#d5ddd9" stroke-width="1">
+    <path d="M250 30V250M340 30V250M370 30V250M580 30V250"/>
+  </g>
+  <g fill="#17231f">
+    <text x="16" y="65">Gate command</text>
+    <text x="16" y="125">Enable code (DCBA)</text>
+    <text x="16" y="205">Driver inputs</text>
+  </g>
+  <g fill="none" stroke="#00694f" stroke-width="2.5">
+    <path d="M160 45H190V75H780"/>
+    <path d="M160 185H340V215H780"/>
+  </g>
+  <g stroke="#00694f" stroke-width="1.5">
+    <rect x="160" y="100" width="90" height="44" fill="#eef4f1"/>
+    <rect x="250" y="100" width="120" height="44" fill="#cfe5dc"/>
+    <rect x="370" y="100" width="210" height="44" fill="#9fcfbd"/>
+    <rect x="580" y="100" width="200" height="44" fill="#eef4f1"/>
+  </g>
+  <g fill="#17231f" text-anchor="middle">
+    <text x="205" y="119">1111</text><text x="205" y="137">0.97 Ω</text>
+    <text x="310" y="119">1110</text><text x="310" y="137">32.2 Ω</text>
+    <text x="475" y="119">0100</text><text x="475" y="137">101 Ω</text>
+    <text x="680" y="119">1111</text><text x="680" y="137">0.97 Ω</text>
+    <text x="250" y="270">0</text><text x="332" y="270">30</text><text x="378" y="270">40</text><text x="580" y="270">110 ns</text>
+  </g>
+</svg>

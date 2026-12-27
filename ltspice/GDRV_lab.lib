@@ -1,0 +1,33 @@
+* =============================================================================
+* GDRV_lab.lib - Mach lai cong ban PHONG THI NGHIEM, mo phong dung phan cung pha U
+* (FPGA_DPT_phase_U\DPT.vhd: 4 nhanh A 1 / B 69 / C 101 / D 151 Ohm, IXDD609)
+* Ky hieu: GDRV3.asy (chan cmd, d, g, ks). Thong so lay tu .param tren so do.
+* =============================================================================
+* Lich 5 ma giong record sched_ns_t trong DPT.vhd, moc tinh tu suon lenh:
+*   Suon MO  : R_onpre  den t2, R_onmid  den t3, sau do R_steady
+*   Suon KHOA: R_offpre den t6, R_offmid den t7, sau do R_steady
+*   CGD = ca 5 gia tri bang nhau.  R_steady = 0,97 Ohm (ma 1111) = kep cong.
+* Them dien cam vong cong Lg (duong mach + chan linh kien) de xet ringing cong.
+* Khoa o VEE = 0 V (phan cung khong co nguon am).
+* =============================================================================
+.subckt GDRV3 cmd d g ks
+* Nguon lai cach ly ly tuong VEE..VCC so voi ks, suon ~0,2 ns
+Rf  cmd cf 1k
+Cf  cf  0  0.1p
+Bv  nd  ks V={VEE}+({VCC}-{VEE})*V(cf)
+* Thoi gian ke tu suon lenh (reset theo muc)
+Bton ton  0 V=idt(1,0,V(cmd)<0.5)
+Btof toff 0 V=idt(1,0,V(cmd)>0.5)
+Bt   tau  0 V=IF(V(cmd)>0.5, V(ton), V(toff))
+* Dien tro cong theo lich (rg0), loc RC 1 ns (rg)
+Brg rg0 0 V=IF(V(cmd)>0.5,
++            IF(V(tau)<{t2}, {R_onpre},  IF(V(tau)<{t3}, {R_onmid},  {R_steady})),
++            IF(V(tau)<{t6}, {R_offpre}, IF(V(tau)<{t7}, {R_offmid}, {R_steady})))
+Rrg rg0 rg 1k
+Crg rg  0  1p
+* Dien tro cong (nguon dong theo chinh dien ap hai dau = dien tro bien doi)
+Bg  nd  gx I=(V(nd)-V(gx))/V(rg)
+* Dien cam vong cong
+Lg  gx  g  {Lg}
+Rgk g   ks 10k
+.ends GDRV3

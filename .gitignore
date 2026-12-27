@@ -3,3 +3,7 @@ incremental_db/
 output_files/
 *.qws
 *.bak
+work/
+transcript
+phase_u.csv
+*.wlf
