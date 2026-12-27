@@ -45,7 +45,7 @@ All blocks are in `fpga/my_PWM.vhd` and run at 100 MHz:
 | `agd_ch` | Gate-resistance timing for one transistor (used six times) |
 | `my_PWM` | Top level and PLL |
 
-The per-channel enable and input-delay scheme follows an earlier reference design; `agd_ch` changes how the inputs behave at turn-off, to stop the transistor briefly turning back on.
+The per-channel enable and input-delay scheme comes from my earlier version of this design; `agd_ch` changes how the inputs behave at turn-off, to stop the transistor briefly turning back on.
 
 ## Settings
 
